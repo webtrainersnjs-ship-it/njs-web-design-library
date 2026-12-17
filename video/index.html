@@ -134,19 +134,33 @@ video.player{display:block;height:min(49dvh,630px);max-width:100%;margin:auto;ba
 .thumb img.strip{object-fit:fill}
 #day{display:inline-block}
 @media(max-width:790px){#summary{display:block;font-size:clamp(11px,3.5vw,15px);margin-bottom:4px}#views button{padding:6px 7px}#views button span{font-size:10px}}
+.reel-thumb{container-type:inline-size;background:#fff;gap:1px}
+.reel-thumb .panel{display:flex;flex:1;align-self:stretch;flex-direction:column;justify-content:center;align-items:center;gap:3.6cqw;color:#fff;background:linear-gradient(150deg,#3270ce,#104799)}
+.reel-thumb .panel:nth-child(2){background:linear-gradient(150deg,#e1e8f1,#b4bfcd);color:#163869}
+.reel-thumb .panel:nth-child(3){background:linear-gradient(150deg,#16397e,#0c244b)}
+.reel-thumb svg{width:14cqw;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.reel-thumb b{font-size:5cqw;line-height:1.2;letter-spacing:.1em}
+.reel-thumb .state:before,#views[hidden]{display:none}
+.reelLink{display:block;color:var(--blue);font-size:14px;font-weight:700;text-align:center}
+.reelLink .thumb{margin:0 auto 1em;max-width:77dvh}
+#cuts .reelCut{padding:10px 0}
+#cuts .reelCut+.reelCut{border-top:1px dashed var(--line)}
+#cuts .reelCut b{display:block;color:var(--blue);font-size:13px}
+
+.reelLink{text-decoration:none}.reelLink>span:last-child{text-decoration:underline;text-underline-offset:4px}
 </style></head>
 <body id="top"><div class="wrap">
 <header><div class="lockup"><span class="word">NJS</span><span>WEBトレーナーズ</span></div><div class="actions"><button id="csv">CSV保存 ↓</button><button id="save" class="save">資料室を保存 ↓</button></div></header>
 <main><div class="heading">
 <div><small id="date"></small><h1>動画クリエイティブ資料室</h1></div>
-<div class="titleNote"><strong id="summary"></strong><br>気になる動画を開き、秒数を選ぶとその場面を再生できます。カットのつなぎ方や音の使い方と、NJSの広告にどう取り入れるかをまとめました。</div>
+<div class="titleNote"><strong id="summary"></strong><br>動画は秒数を選ぶとその場面から再生できます。リールはInstagramでご覧ください。各事例にNJSの広告への応用案を添えました。</div>
 </div>
 <div class="filters"><div id="groups" class="tabs" role="group" aria-label="テーマ"></div>
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.2"/><path d="m15 15 6 6"/></svg><input type="search" id="find" placeholder="初心者、ジム、3D…" aria-label="動画・演出・用途を検索"></label></div>
 <div class="subhead"><div class="row"><span id="count" class="count" aria-live="polite"></span><select id="category" aria-label="業種を選ぶ"><option value="">全カテゴリー</option></select></div><select id="ord" aria-label="表示順"><option value="focus">NJSでの活用順</option><option value="original">登録順</option><option value="recent">更新が新しい順</option><option value="length">尺が短い順</option></select></div>
 <div class="grid" id="results"></div><div id="empty" hidden><p>該当する動画はありません。</p><button id="reset" class="reset">条件をすべて解除</button></div>
 </main>
-<footer><div class="row"><p>株式会社NJS　制作研究用　／　<span style="white-space:nowrap">最終更新 <span id="day"></span></span><br>参考動画は各社の公式配信元から読み込みます。権利は各権利者に帰属します。公開状況により再生できない場合があります。<br>「資料室を保存」で全件の分析をHTMLに保存できます。動画の再生にはインターネット接続が必要です。CSVには絞り込み結果が入ります。</p><span><a href="https://webtrainersnjs-ship-it.github.io/njs-web-design-library/">Webデザイン資料室 ↗</a>　<a href="#top">上に戻る ↑</a></span></div></footer>
+<footer><div class="row"><p>株式会社NJS　制作研究用　／　<span style="white-space:nowrap">最終更新 <span id="day"></span></span><br>参考動画は公式配信元から読み込むか、元の投稿へリンクしています。権利は各権利者に帰属します。公開状況により再生できない場合があります。<br>「資料室を保存」で全件の分析をHTMLに保存できます。動画の再生にはインターネット接続が必要です。CSVには絞り込み結果が入ります。</p><span><a href="https://webtrainersnjs-ship-it.github.io/njs-web-design-library/">Webデザイン資料室 ↗</a>　<a href="#top">上に戻る ↑</a></span></div></footer>
 </div>
 <dialog id="details" aria-labelledby="name"><div class="dbar"><span id="detailNo" class="mono"></span><nav><button id="back" aria-label="前の動画">←</button><button id="forward" aria-label="次の動画">→</button><button id="x">閉じる ×</button></nav></div><div class="content">
 <div class="preview"><figure><div id="stage"></div><div id="views" class="tabs" role="group" aria-label="シーンから再生"></div><figcaption id="caption"></figcaption><p id="sceneNote"></p></figure></div>
@@ -157,7 +171,7 @@ video.player{display:block;height:min(49dvh,630px);max-width:100%;margin:auto;ba
 <section><h3>最後の行動喚起</h3><p id="cta"></p></section>
 <section><h3>NJSでの応用案</h3><p id="application"></p></section><section><h3>改善案・確認範囲</h3><p id="critique"></p></section>
 <div class="tags" id="tags"></div></div></div></dialog>
-<script id="data" type="application/json">[{"name":"WEBトレーナーズ","url":"assets/njs-01.mp4","src":"assets/njs-01.mp4","format":"9:16","seconds":15,"title":"駅から3分。隣のジムも、3分。","hook":"ジム経営者に向けた集客支援の広告。駅と青いジムを見せ、2秒後に同じ距離のオレンジのジムを出す。隣と同じ広告になっていないか、地図を見ながら考えてもらう。","sound":"120 BPMのオリジナル曲。2秒でベルを鳴らし、4秒で背景と和音を変える。12秒で音数を減らし、最後の一音を残す。ナレーションなし。","scenes":[[0,2,"「駅から3分。」青いジムと駅を斜め上から見せる。最初のフレームから数字を大きく置き、音の立ち上がりに合わせて少し弾ませる。"],[2,4,"「隣のジムも、3分。」引いた画面にもう一軒が現れる。2つの地図ピンに合わせて、2度目の「3」だけ色を変える。"],[4,6.5,"「あなたのジムを選ぶ理由は？」同じ文言の広告を左右に並べ、背景を紺色に切り替える。中央の疑問符をきっかけに、見る人の視点へ移る。"],[6.5,9.5,"「マシンの使い方、わかるかな…」初回の不安を吹き出しに置く。カメラが青いジムの角を回り、入口に近づく。"],[9.5,12,"「初日は、マシンの使い方から。」同じジムの広告を大写しにする。不安に答える一行を青で見せ、下線を引く。"],[12,15,"「選ばれる理由を、広告の一行に。」青一色に切り替え、WEBトレーナーズのサービス名と「ジムの集客を相談する」を残す。"]],"critique":"架空の2店舗を使った試作。初心者への案内は広告表現の例。実案件では店舗の提供内容と予約先を確認する。3秒時点の視聴率と、相談予約の完了率を別々に検証したい。配信実績は未検証。","application":"次の比較案は、冒頭を「その『駅近』、隣も言っていませんか？」に変更する。4秒以降は同じ映像にそろえ、最初に問いかけたときに相談予約まで進む人が増えるかを見る。","tags":["ジム経営者","広告の比較","3D","テロップ","効果音","CTA"],"category":"集客支援","group":["冒頭","テロップ","音・編集","CTA","NJS試作"],"poster":[2.8,5.2,10.6],"cta":"ジムの集客を相談する","details":"Blenderで制作した駅と2軒のジムを使用。Noto Sans CJK JPの太字に、白地では青とオレンジ、紺地では黄緑を重ねた。9:16、1080×1920、24 fps、ステレオ。","id":1,"subject":"自社広告","steps":["立地","競合","問い","不安","広告例","相談"],"date":"2026-12-17"},{"name":"エニタイムフィットネス","url":"https://www.anytimefitness.co.jp/","src":"https://www.anytimefitness.co.jp/assets/img/index/26006_30s_sp.mp4","format":"9:16","seconds":30.03,"title":"ジムに通う理由を、ジムの外で見せる","hook":"暗いコートにボールが弾む。バスケ、絵画、美容の仕事を追いかけてから、3人が体を鍛える場所を明かす。","sound":"音声あり。公式サイトではミュートで始まる。冒頭のロゴと終盤の字幕は、音を出さなくても読める。","scenes":[[0,2.67,"床すれすれの画角でドリブルとロゴを重ねる。ボールを追って選手の顔に寄る。"],[2.67,11.34,"壁に絵を描く腕、髪を切るはさみ、ボールを扱う手。手元と表情を交互に切り替え、シュートで締める。"],[11.34,16.73,"ジムの看板を挟んで、3人がそれぞれ筋トレやランニングに取り組む姿を短くつなぐ。"],[16.73,26.86,"美容室、壁画、試合に戻り、仲間と交わす笑顔を映す。最後は一人ずつの顔に同じコピーを重ねる。"],[26.86,30.03,"紫の画面でブランドの実績を示し、白地のロゴとキャンペーンのWeb案内に切り替える。"]],"critique":"物語に引き込む構成だが、ジムの外観が映るのは約11秒後。体験予約を狙う短尺版では、冒頭でジムとの関係も伝えたい。","application":"地域のジムなら、子どもを抱き上げる手とダンベルを握る手を同じ位置でつなぐ。『週末、もっと遊びたいから。』の一行から、親子の日常とトレーニングを往復して体験予約へ。","tags":["ジム","人物","日常","カット割り","CTA"],"id":2,"category":"ジム","group":["冒頭","カット割り","テロップ","CTA"],"subject":"ブランド広告","steps":["ボール","手元","ジム","日常","告知"],"poster":[1.9,7.8,19.45],"cta":"ブランドの実績を提示し、キャンペーンを検索するよう促す。","details":"コートの暗い床、壁画の黄と水色、美容室の暖色で別々の場所を示す。動いている手に視線を集めておくので、次の場所へ切り替わっても動作を追いやすい。","date":"2026-12-17"},{"name":"pilates K","url":"https://pilates-k.jp/","src":"https://pilates-k.jp/wp-content/themes/2025-pilates-k/img/top/fv-mobile.mp4","format":"9:16","seconds":24,"title":"受付から帰り道まで、初めての一日を追う","hook":"明るいスタジオを一望し、壁のロゴから受付の笑顔へ。約4秒で「どんな場所で、誰が迎えてくれるか」がわかる。","sound":"実質無音。自然光、視線の向き、歩く動きで場面をつなぐ。動画内に説明字幕はない。","scenes":[[0,3.75,"窓に向かってマシンが並ぶ室内から、壁面ロゴ、受付で向き合う二人の笑顔へ。"],[3.75,8.63,"ロッカーを開け、鏡の前で髪を整え、画面の右に歩き去る。準備の時間も見せる。"],[8.63,14.58,"スタジオ全景から運動中の上半身に寄り、インストラクターがすぐそばで動きを導く様子を映す。"],[14.58,19.58,"鏡の前で肩に手を置き、表情に寄る。後ろ姿を重ねながら、ウェア姿の室内から私服の屋外へ切り替える。"],[19.58,24,"木漏れ日の中を歩く笑顔を約4秒保ち、余韻を残す。"]],"critique":"初回の流れを想像しやすい。SNS広告に転用するなら、終盤の長いカットに次の行動を一つだけ添えたい。","application":"体験前の不安に『初日は何をするの？』と問いかけ、受付、着替え、最初の一動作を同じ参加者でつなぐ。最後の笑顔に『体験できる日を確認』を重ねる。","tags":["ピラティス","初心者","来店体験","無音","場面転換"],"id":3,"category":"ピラティス","group":["冒頭","カット割り","カメラ","音・編集"],"subject":"体験紹介","steps":["受付","支度","レッスン","着替え","帰り道"],"poster":[0.5,12.2,20.2],"cta":"映像内に予約の案内はない。サイトの周囲のボタンから体験予約に進む設計を前提に見る。","details":"白い床とウェアのベージュをそろえ、逆光でも人物の輪郭が残る。後ろ姿の位置を合わせて室内から外へつなぐと、着替えの時間を省いても同じ人だとわかる。","date":"2026-12-17"},{"name":"Equinox","url":"https://www.equinox.com/","src":"https://videos.ctfassets.net/drib7o8rcbyf/31oBJyH8cNiun8gBo01U8W/b35363fdaff8d87cfd8b18d6b86d6a60/HUDSON_916_Mobile-optimized_640w.mp4","format":"9:16","seconds":25.96,"title":"光の変化で、施設を巡る気分をつくる","hook":"最初に映すのは天井の照明とラウンジ。窓の光を背にしたマシンに切り替わり、クラブの広さが伝わる。","sound":"音声あり。波形では約0.65秒ごとに強い拍が繰り返される。マシンやスタジオのカットは約1.3秒、扉を開く動作は約2.6秒。","scenes":[[0,6.42,"ラウンジを約2.5秒見せてから、機器を正面と斜めの2方向で捉え、マットが並ぶ明るいスタジオへ。"],[6.42,10.39,"縦格子の奥行き、壁の照明、床に落ちる窓の影を挟み、廊下へ視線を導く。"],[10.39,18.14,"スタッフが扉を開ける。施術ベッド、洗面台、サウナを暖色の照明でつなぐ。"],[18.14,25.96,"白いカウンターの空間から、夕日の見えるテラス、幾何学的な外階段へ。終盤は1カット約2.6秒に伸ばす。"]],"critique":"人の少ない映像で内装の魅力が際立つ。接客を重視する初回客には、スタッフの顔や案内の様子も見せたい。","application":"見学広告は『入口 → 運動 → 休憩』を実際の館内動線で撮る。約1.3秒ずつの全景の間にスタッフが扉を開ける約2.6秒を挟み、最後は見学希望日の選択を促す。","tags":["ジム","施設紹介","照明","音と編集","カメラ"],"id":4,"category":"ジム","group":["カット割り","カメラ","音・編集"],"subject":"施設紹介","steps":["全景","細部","案内","眺望"],"poster":[2.9,15.9,22.4],"cta":"映像内の文字や誘導はなく、施設の印象を残して終える。","details":"機器のフレームや縦格子の線を縦長の画面に沿わせる。部屋を切り替えるときは照明や影の短いカットを挟み、昼の白い光からサウナの暖色、夕景へ移る。","date":"2026-12-17"}]</script>
+<script id="data" type="application/json">[{"name":"WEBトレーナーズ","url":"assets/njs-01.mp4","src":"assets/njs-01.mp4","format":"9:16","seconds":15,"title":"駅から3分。隣のジムも、3分。","hook":"ジム経営者に向けた集客支援の広告。駅と青いジムを見せ、2秒後に同じ距離のオレンジのジムを出す。隣と同じ広告になっていないか、地図を見ながら考えてもらう。","sound":"120 BPMのオリジナル曲。2秒でベルを鳴らし、4秒で背景と和音を変える。12秒で音数を減らし、最後の一音を残す。ナレーションなし。","scenes":[[0,2,"「駅から3分。」青いジムと駅を斜め上から見せる。最初のフレームから数字を大きく置き、音の立ち上がりに合わせて少し弾ませる。"],[2,4,"「隣のジムも、3分。」引いた画面にもう一軒が現れる。2つの地図ピンに合わせて、2度目の「3」だけ色を変える。"],[4,6.5,"「あなたのジムを選ぶ理由は？」同じ文言の広告を左右に並べ、背景を紺色に切り替える。中央の疑問符をきっかけに、見る人の視点へ移る。"],[6.5,9.5,"「マシンの使い方、わかるかな…」初回の不安を吹き出しに置く。カメラが青いジムの角を回り、入口に近づく。"],[9.5,12,"「初日は、マシンの使い方から。」同じジムの広告を大写しにする。不安に答える一行を青で見せ、下線を引く。"],[12,15,"「選ばれる理由を、広告の一行に。」青一色に切り替え、WEBトレーナーズのサービス名と「ジムの集客を相談する」を残す。"]],"critique":"架空の2店舗を使った試作。初心者への案内は広告表現の例。実案件では店舗の提供内容と予約先を確認する。3秒時点の視聴率と、相談予約の完了率を別々に検証したい。配信実績は未検証。","application":"次の比較案は、冒頭を「その『駅近』、隣も言っていませんか？」に変更する。4秒以降は同じ映像にそろえ、最初に問いかけたときに相談予約まで進む人が増えるかを見る。","tags":["ジム経営者","広告の比較","3D","テロップ","効果音","CTA"],"category":"集客支援","group":["冒頭","テロップ","音・編集","CTA","NJS試作"],"poster":[2.8,5.2,10.6],"cta":"ジムの集客を相談する","details":"Blenderで制作した駅と2軒のジムを使用。Noto Sans CJK JPの太字に、白地では青とオレンジ、紺地では黄緑を重ねた。9:16、1080×1920、24 fps、ステレオ。","id":1,"subject":"自社広告","steps":["立地","競合","問い","不安","広告例","相談"],"date":"2026-12-17"},{"name":"エニタイムフィットネス","url":"https://www.anytimefitness.co.jp/","src":"https://www.anytimefitness.co.jp/assets/img/index/26006_30s_sp.mp4","format":"9:16","seconds":30.03,"title":"ジムに通う理由を、ジムの外で見せる","hook":"暗いコートにボールが弾む。バスケ、絵画、美容の仕事を追いかけてから、3人が体を鍛える場所を明かす。","sound":"音声あり。公式サイトではミュートで始まる。冒頭のロゴと終盤の字幕は、音を出さなくても読める。","scenes":[[0,2.67,"床すれすれの画角でドリブルとロゴを重ねる。ボールを追って選手の顔に寄る。"],[2.67,11.34,"壁に絵を描く腕、髪を切るはさみ、ボールを扱う手。手元と表情を交互に切り替え、シュートで締める。"],[11.34,16.73,"ジムの看板を挟んで、3人がそれぞれ筋トレやランニングに取り組む姿を短くつなぐ。"],[16.73,26.86,"美容室、壁画、試合に戻り、仲間と交わす笑顔を映す。最後は一人ずつの顔に同じコピーを重ねる。"],[26.86,30.03,"紫の画面でブランドの実績を示し、白地のロゴとキャンペーンのWeb案内に切り替える。"]],"critique":"物語に引き込む構成だが、ジムの外観が映るのは約11秒後。体験予約を狙う短尺版では、冒頭でジムとの関係も伝えたい。","application":"地域のジムなら、子どもを抱き上げる手とダンベルを握る手を同じ位置でつなぐ。『週末、もっと遊びたいから。』の一行から、親子の日常とトレーニングを往復して体験予約へ。","tags":["ジム","人物","日常","カット割り","CTA"],"id":2,"category":"ジム","group":["冒頭","カット割り","テロップ","CTA"],"subject":"ブランド広告","steps":["ボール","手元","ジム","日常","告知"],"poster":[1.9,7.8,19.45],"cta":"ブランドの実績を提示し、キャンペーンを検索するよう促す。","details":"コートの暗い床、壁画の黄と水色、美容室の暖色で別々の場所を示す。動いている手に視線を集めておくので、次の場所へ切り替わっても動作を追いやすい。","date":"2026-12-17"},{"name":"pilates K","url":"https://pilates-k.jp/","src":"https://pilates-k.jp/wp-content/themes/2025-pilates-k/img/top/fv-mobile.mp4","format":"9:16","seconds":24,"title":"受付から帰り道まで、初めての一日を追う","hook":"明るいスタジオを一望し、壁のロゴから受付の笑顔へ。約4秒で「どんな場所で、誰が迎えてくれるか」がわかる。","sound":"実質無音。自然光、視線の向き、歩く動きで場面をつなぐ。動画内に説明字幕はない。","scenes":[[0,3.75,"窓に向かってマシンが並ぶ室内から、壁面ロゴ、受付で向き合う二人の笑顔へ。"],[3.75,8.63,"ロッカーを開け、鏡の前で髪を整え、画面の右に歩き去る。準備の時間も見せる。"],[8.63,14.58,"スタジオ全景から運動中の上半身に寄り、インストラクターがすぐそばで動きを導く様子を映す。"],[14.58,19.58,"鏡の前で肩に手を置き、表情に寄る。後ろ姿を重ねながら、ウェア姿の室内から私服の屋外へ切り替える。"],[19.58,24,"木漏れ日の中を歩く笑顔を約4秒保ち、余韻を残す。"]],"critique":"初回の流れを想像しやすい。SNS広告に転用するなら、終盤の長いカットに次の行動を一つだけ添えたい。","application":"体験前の不安に『初日は何をするの？』と問いかけ、受付、着替え、最初の一動作を同じ参加者でつなぐ。最後の笑顔に『体験できる日を確認』を重ねる。","tags":["ピラティス","初心者","来店体験","無音","場面転換"],"id":3,"category":"ピラティス","group":["冒頭","カット割り","カメラ","音・編集"],"subject":"体験紹介","steps":["受付","支度","レッスン","着替え","帰り道"],"poster":[0.5,12.2,20.2],"cta":"映像内に予約の案内はない。サイトの周囲のボタンから体験予約に進む設計を前提に見る。","details":"白い床とウェアのベージュをそろえ、逆光でも人物の輪郭が残る。後ろ姿の位置を合わせて室内から外へつなぐと、着替えの時間を省いても同じ人だとわかる。","date":"2026-12-17"},{"name":"Equinox","url":"https://www.equinox.com/","src":"https://videos.ctfassets.net/drib7o8rcbyf/31oBJyH8cNiun8gBo01U8W/b35363fdaff8d87cfd8b18d6b86d6a60/HUDSON_916_Mobile-optimized_640w.mp4","format":"9:16","seconds":25.96,"title":"光の変化で、施設を巡る気分をつくる","hook":"最初に映すのは天井の照明とラウンジ。窓の光を背にしたマシンに切り替わり、クラブの広さが伝わる。","sound":"音声あり。波形では約0.65秒ごとに強い拍が繰り返される。マシンやスタジオのカットは約1.3秒、扉を開く動作は約2.6秒。","scenes":[[0,6.42,"ラウンジを約2.5秒見せてから、機器を正面と斜めの2方向で捉え、マットが並ぶ明るいスタジオへ。"],[6.42,10.39,"縦格子の奥行き、壁の照明、床に落ちる窓の影を挟み、廊下へ視線を導く。"],[10.39,18.14,"スタッフが扉を開ける。施術ベッド、洗面台、サウナを暖色の照明でつなぐ。"],[18.14,25.96,"白いカウンターの空間から、夕日の見えるテラス、幾何学的な外階段へ。終盤は1カット約2.6秒に伸ばす。"]],"critique":"人の少ない映像で内装の魅力が際立つ。接客を重視する初回客には、スタッフの顔や案内の様子も見せたい。","application":"見学広告は『入口 → 運動 → 休憩』を実際の館内動線で撮る。約1.3秒ずつの全景の間にスタッフが扉を開ける約2.6秒を挟み、最後は見学希望日の選択を促す。","tags":["ジム","施設紹介","照明","音と編集","カメラ"],"id":4,"category":"ジム","group":["カット割り","カメラ","音・編集"],"subject":"施設紹介","steps":["全景","細部","案内","眺望"],"poster":[2.9,15.9,22.4],"cta":"映像内の文字や誘導はなく、施設の印象を残して終える。","details":"機器のフレームや縦格子の線を縦長の画面に沿わせる。部屋を切り替えるときは照明や影の短いカットを挟み、昼の白い光からサウナの暖色、夕景へ移る。","date":"2026-12-17"},{"id":5,"date":"2026-12-18","name":"SPACE GYM × Rieko","subject":"体験Vlog・PR","category":"ジム","platform":"instagram","url":"https://www.instagram.com/reel/Dfj1HVfpyXx/","src":"https://www.instagram.com/reel/Dfj1HVfpyXx/","poster":[],"format":"9:16","seconds":46.53,"group":["冒頭","カット割り","テロップ","音・編集","CTA","カメラ"],"panels":["相談","指導","一杯"],"title":"13時に入店、14時半にスムージー。90分の体験を47秒で追う。","hook":"鏡の前で髪を結ぶ姿に、元新体操選手という自己紹介を重ねる。腹筋を支える手とマットでの運動を先に見せ、4秒で私服の入店シーンへ。これから誰の、どんな一日を見るのかが分かる。","steps":["先取り","入店","相談","準備","実演","声かけ","一杯","誘導"],"scenes":[[0,4,"鏡越しの姿から、トレーナーが補助する運動を短くつなぐ。「GYM TIME」の文字は同じ位置に残す。"],[4,9.43,"13:00。私服で廊下を進む後ろ姿。室内、ロゴ、更衣室の扉、着替えた鏡越しの姿と順に見せる。"],[9.43,14.27,"13:10〜13:20。受付で向き合い、目指すヒップの形を相談する。トレーナーが手を動かして話す姿から、メモを取る姿へ移る。"],[14.27,21.13,"13:30〜13:35。隣に並んでストレッチを始める。二人の全身が入る画から、脚の置き方が分かる横向きの画に寄る。"],[21.13,32.53,"13:40〜14:05。トレーナーの見本に続いて本人が同じ動きを試し、字幕でお尻とお腹を鍛える日だと明かす。腹筋の場面では、トレーナーが姿勢を直す手元まで画面に入れる。"],[32.53,38.43,"14:15〜14:25。マットでの運動に声かけが重なる。補助する人と本人の表情を一緒に見せ、起き上がる動きから鏡の前へ。"],[38.43,41.93,"14:30。着替えてマンゴーのプロテインスムージーを一口。手に持ったカップをロゴの前に置き、運動後の楽しみを見せる。"],[41.93,46.53,"冒頭の髪を結ぶ動きに戻る。44秒付近で公式プロフィールを重ね、館内の引きと、私服でこちらへ歩く姿で締める。"]],"details":"時刻を白い斜体で中央に、その下に本人の感想を置く。何度もカットが変わる館内紹介でも、時刻が13:00のままなので同じ時間帯と分かる。入店は後ろ姿、退店は正面。往復を同じ廊下で撮ると一日の区切りが伝わる。","sound":"歌入りの軽快な曲を通して流し、現場の会話と動作音を残す。終盤のマット運動では、声かけについての字幕にトレーナーの声が重なる。実際にどんな雰囲気で励ましてくれるかを耳でも確かめられる。","cta":"終盤約2.4秒でジムの公式プロフィールを左上に表示し、気になる人に確認を促す。投稿文でも公式アカウントを紹介。予約を直接求めず、次に見る場所を示す。","application":"初回体験の広告なら、冒頭に「初めてのジム、最初の10分は何をする？」と出す。時刻の表示位置を固定し、相談で伝えた一言と、実際にその希望に合わせた指導を対で見せる。最後はその施設で本当に楽しめる運動後の一場面で締める。","critique":"Rieko（@r.___milk）によるPR投稿。時刻は画面の表示に基づく。予約が目的なら、最後のプロフィール画像をスマホでも読みやすい大きさにし、体験予約の入口まで見せる案を試したい。予約実績は未確認。","tags":["Instagram","リール","Vlog","パーソナルジム","体験の流れ","時刻表示","現場音","声かけ","初回体験","インフルエンサー","PR","r.___milk","space_gym_official"]}]</script>
 <script>'use strict';
 const $=id=>document.getElementById(id),el=(name,cls,text)=>{const node=document.createElement(name);if(cls)node.className=cls;if(text!=null)node.textContent=text;return node};
 const records=JSON.parse($('data').textContent),base='https://webtrainersnjs-ship-it.github.io/njs-web-design-library/video/';
@@ -174,7 +188,27 @@ for(const k of [...new Set(records.map(x=>x.category))])$('category').add(new Op
 for(const k of ['すべて','冒頭','カット割り','カメラ','テロップ','音・編集','CTA','NJS試作']){
  const b=el('button',null,k);b.onclick=()=>{selected=k;render()};$('groups').append(b)
 }
+function reelArt(d){
+ const thumb=el('span','thumb reel-thumb');
+ thumb.setAttribute('aria-hidden','true');
+ const panels=d.panels||(d.id===5?['相談','指導','一杯']:d.tags.slice(0,3));
+ const icons=[
+  'M8 8H47V33H26L17 41V33H8ZM18 18H37M18 24H29M47 22H56V47H48V55L39 47H29',
+  'M7 28V36M12 21H19V43H12ZM19 15H26V49H19ZM26 29H38V35H26ZM38 15H45V49H38ZM45 21H52V43H45ZM57 28V36',
+  'M14 17H50V22H14ZM17 22L22 55H42L47 22M30 17L36 6H47M19 33C27 26 36 40 45 33'
+ ];
+ panels.forEach((label,i)=>{
+  const panel=el('span','panel');
+  if(d.id===5&&icons[i]){
+   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+   svg.setAttribute('viewBox','0 0 64 64');path.setAttribute('d',icons[i]);svg.append(path);panel.append(svg);
+  }
+  panel.append(el('b',null,label));thumb.append(panel)
+ });
+ thumb.append(el('span','state',d.seconds>0?'Reel　'+clock(Math.round(d.seconds)):'Instagram Reel'));return thumb
+}
 function art(d){
+ if(d.platform==='instagram')return reelArt(d);
  const dest=el('span','thumb'),n=d.id;
  const diagram=el('span','diagram'),pal=[['#1742e8','#101b35','#274ce2'],['#242238','#653d91','#33206b'],['#a57e6b','#84564b','#b19378'],['#14242e','#73583f','#473427']][(n-1)%4];
  d.poster.forEach((s,k)=>{const part=el('span',null,d.steps[Math.max(0,d.scenes.findIndex(a=>s<a[1]))]);part.style.background=pal[k];part.prepend(el('small',null,clock(s)));diagram.append(part)});
@@ -210,8 +244,8 @@ const observer=new IntersectionObserver(entries=>entries.filter(e=>e.isIntersect
 function render(){
  for(const b of $('groups').children)b.setAttribute('aria-pressed',b.textContent===selected);
  const query=norm($('find').value.trim()).split(/\s+/),cat=$('category').value,sort=$('ord').value;
- current=records.filter(d=>(!cat||d.category===cat)&&(selected==='すべて'||d.group.includes(selected))&&query.every(q=>norm([no(d.id),d.name,d.subject,d.category,d.title,d.hook,d.scenes,d.steps,d.tags,d.group,d.application,d.details,d.critique,d.sound,d.cta,d.format,d.seconds].join(' ')).includes(q)));
- if(sort==='length')current.sort((a,b)=>a.seconds-b.seconds);
+ current=records.filter(d=>(!cat||d.category===cat)&&(selected==='すべて'||d.group.includes(selected))&&query.every(q=>norm([no(d.id),d.name,d.subject,d.category,d.title,d.hook,d.scenes,d.steps,d.tags,d.group,d.application,d.details,d.critique,d.sound,d.cta,d.format,d.seconds,d.platform,d.panels].join(' ')).includes(q)));
+ if(sort==='length')current.sort((a,b)=>(a.seconds??Infinity)-(b.seconds??Infinity));
  if(sort==='original')current.sort((a,b)=>a.id-b.id);
  if(sort==='recent')current.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
  $('count').textContent=no(current.length)+' / '+no(records.length);$('empty').hidden=!!current.length;
@@ -230,17 +264,34 @@ function setScene(n){
 function dispose(){if(!player)return;player.ontimeupdate=player.onerror=null;player.pause();player.removeAttribute('src');player.load();player=null}
 function show(i){
  const d=current[i];if(!d)return;dispose();index=i;active=-1;
- const own=!d.src.startsWith('https:');
+ const own=!d.src.startsWith('https:'),reel=d.platform==='instagram';
  $('back').disabled=i===0;$('forward').disabled=i===current.length-1;
- $('detailNo').textContent='No. '+no(d.id)+'　/　'+d.format+'　/　'+Math.round(d.seconds)+'秒';
+ $('detailNo').textContent='No. '+no(d.id)+'　/　'+d.format+(d.seconds>0?'　/　'+Math.round(d.seconds)+'秒':'');
  for(const key of ['name','hook','sound','cta','application','critique'])$(key).textContent=d[key];
  $('concept').textContent=d.title;$('detailsText').textContent=d.details;
- const link=$('origin');link.href=real(d.url);link.textContent=own?'試作をMP4で保存 ↓':'公式サイトで見る ↗';if(own)link.download='NJS-01.mp4';else link.removeAttribute('download');
+ const link=$('origin');link.href=real(d.url);link.textContent=own?'試作をMP4で保存 ↓':reel?'Instagramで見る ↗':'公式サイトで見る ↗';if(own)link.download='NJS-01.mp4';else link.removeAttribute('download');
  $('copylink').textContent='リンクをコピー';$('tags').replaceChildren(...d.tags.map(t=>el('span',null,t)));
+ $('views').replaceChildren();$('cuts').replaceChildren();
+ $('views').hidden=$('sceneNote').hidden=reel;
+ $('cuts').parentElement.hidden=!d.scenes.length;
+ $('cuts').previousElementSibling.textContent=reel?'シーンの見どころ（秒数は目安）':'カット割り　／　秒数を選んで再生';
+ $('hook').previousElementSibling.textContent=reel&&!d.scenes.length?'投稿の着眼点':'冒頭のつかみ';
+ if(reel){
+  const out=el('a','reelLink');
+  out.href=link.href;out.target='_blank';out.rel='noreferrer';
+  out.append(reelArt(d),el('span',null,'Instagramでリールを見る ↗'));
+  $('stage').replaceChildren(out);$('caption').textContent='図はNJSによる解説用イラストです。';
+  d.scenes.forEach(([a,b,note],n)=>{
+   const cut=el('p','reelCut');cut.append(el('b',null,dur(a,b)+'　'+d.steps[n]),document.createTextNode(note));$('cuts').append(cut);
+  });
+ }else showPlayer(d,own);
+ history.replaceState(null,'','#video-'+no(d.id));if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('x').focus({preventScroll:true})
+}
+function showPlayer(d,own){
  const p=el('video','player');p.playsInline=true;p.controls=true;p.preload='metadata';p.setAttribute('aria-label',d.name+' '+d.title);player=p;
  const error=el('p',null,own?'再生できない場合は、MP4を保存してご覧ください。':'配信元の動画を再生できません。公式サイトと下のカット割りをご覧ください。');error.hidden=true;
  p.onerror=()=>{error.hidden=false;p.style.display='none'};p.src=real(d.src);
- $('stage').replaceChildren(p,error);$('views').replaceChildren();$('cuts').replaceChildren();
+ $('stage').replaceChildren(p,error);
  d.scenes.forEach(([a,b,note],n)=>{
   const jump=el('button',null,d.steps[n]);jump.append(el('span',null,clock(a)+(a%1?String(a).slice(String(Math.floor(a)).length):'')));
   const cut=el('button');cut.append(el('b',null,'▶  '+dur(a,b)+'　'+d.steps[n]),document.createTextNode(note));
@@ -248,7 +299,7 @@ function show(i){
   $('views').append(jump);$('cuts').append(cut)
  });
  p.ontimeupdate=()=>{let n=d.scenes.findIndex(a=>p.currentTime<a[1]);setScene(n<0?d.scenes.length-1:n)};
- setScene(0);history.replaceState(null,'','#video-'+no(d.id));if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('x').focus({preventScroll:true})
+ setScene(0)
 }
 function reset(){selected='すべて';$('find').value=$('category').value='';render()}
 function deep(){const m=/^#video-(\d+)$/.exec(location.hash);if(!m){if(dlg.open)dlg.close();return}const k=+m[1];if(!current.some(d=>d.id===k))reset();show(current.findIndex(d=>d.id===k))}
@@ -264,7 +315,7 @@ function download(text,type,name){
 }
 $('csv').onclick=()=>{
  const rows=[['No','確認日','動画','URL','カテゴリー','テーマ','秒数','縦横比','着眼点','冒頭','シーン','構図・色・テロップ','音と編集','行動喚起','NJSでの応用案','改善案・確認範囲','タグ'],...current.map(d=>[no(d.id),d.date,d.name,real(d.url),d.category,d.group,d.seconds,d.format,d.title,d.hook,d.scenes.map(([a,b,s])=>dur(a,b)+' '+s).join('\n'),d.details,d.sound,d.cta,d.application,d.critique,d.tags])];
- const csv=rows.map(row=>row.map(x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');download('\ufeff'+csv,'text/csv;charset=utf-8','NJS-Video-01.csv')
+ const csv=rows.map(row=>row.map(x=>'"'+String(x??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');download('\ufeff'+csv,'text/csv;charset=utf-8','NJS-Video-01.csv')
 };
 $('save').onclick=()=>{
  const copy=document.documentElement.cloneNode(true);
